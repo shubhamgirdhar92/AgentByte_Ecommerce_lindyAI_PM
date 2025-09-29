@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentByte - Turn Browsers into Buyers 24/7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+        }
+        
+        .cta-button {
+            background: #000;
+            color: #fff;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero .subtitle {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .live-demo {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px 0;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+        
+        .chat-message {
+            margin-bottom: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .customer-message {
+            background: #e3f2fd;
+            margin-left: 40px;
+        }
+        
+        .ai-message {
+            background: #fff;
+            border: 2px solid #e5e5e5;
+            margin-right: 40px;
+        }
+        
+        .cart-value {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-top: 20px;
+        }
+        
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #000;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        /* Pain Points */
+        .pain-points {
+            background: #fafafa;
+            padding: 80px 0;
+        }
+        
+        .pain-points h2 {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .pain-subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 50px;
+        }
+        
+        .pain-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .pain-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .pain-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .pain-text {
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .pain-cta {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 40px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        
+        .testimonial-quote {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .testimonial-detail {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            font-weight: 700;
+        }
+        
+        .feature-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+            align-items: center;
+        }
+        
+        .feature-card:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .feature-card:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .feature-visual {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 40px;
+            color: #fff;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .feature-visual.orange {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .feature-visual.green {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .feature-visual.blue {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .feature-visual.purple {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .feature-number {
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .feature-content h3 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-tagline {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .feature-description {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            background: #fafafa;
+            padding: 80px 0;
+        }
+        
+        .timeline {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .timeline-step {
+            margin-bottom: 60px;
+            position: relative;
+            padding-left: 80px;
+        }
+        
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: #000;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .step-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .step-description {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .step-time {
+            color: #999;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* Comparison Table */
+        .comparison {
+            padding: 80px 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .comparison-table th {
+            background: #f8f9fa;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        .comparison-table td:first-child {
+            font-weight: 600;
+        }
+        
+        .check {
+            color: #2e7d32;
+            font-size: 20px;
+        }
+        
+        .cross {
+            color: #d32f2f;
+            font-size: 20px;
+        }
+        
+        .table-highlight {
+            background: #f0f7ff;
+        }
+        
+        .comparison-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        /* Live Stats */
+        .live-stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .live-stats h2 {
+            font-size: 42px;
+            margin-bottom: 50px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .live-stat {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .live-stat-label {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .live-stat-number {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .price-box {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #f8f9fa;
+            padding: 50px;
+            border-radius: 16px;
+            border: 2px solid #e5e5e5;
+        }
+        
+        .price {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .price-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .features-list {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .feature-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .guarantee {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #856404;
+        }
+        
+        /* Final CTA */
+        .final-cta {
+            background: #000;
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .final-cta h2 {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+        
+        .final-cta .cta-button {
+            background: #fff;
+            color: #000;
+            font-size: 18px;
+            padding: 16px 48px;
+            margin: 20px 10px;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .urgency-line {
+            margin-top: 30px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: #fafafa;
+            padding: 40px 0;
+            text-align: center;
+            color: #666;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero .subtitle {
+                font-size: 18px;
+            }
+            
+            .feature-card {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .stats-row {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 32px;
+            }
+            
+            .comparison-table {
+                font-size: 14px;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">AgentByte</div>
+                <a href="#pricing" class="cta-button">Start Selling in 10 Minutes</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Turn "words" into<br>"action" - automatically</h1>
+            <p class="subtitle">AI agents that chat, sell, and recover carts 24/7. Setup in 5 minutes. First sale in 10.</p>
+            
+            <div class="live-demo">
+                <div class="chat-message customer-message">
+                    "I need running shoes for flat feet"
+                </div>
+                <div class="chat-message ai-message">
+                    Great! Our UltraFlex Pro has arch support for flat feet. It's $89 and pairs perfectly with our moisture-wicking socks (customers buy them together 73% of the time) 🏃‍♂️
+                </div>
+                <div class="chat-message customer-message">
+                    "Add both to cart"
+                </div>
+                <div class="cart-value">
+                    💰 Cart value: $89 → $127
+                </div>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat">
+                    <div class="stat-number">$47,382</div>
+                    <div class="stat-label">Generated yesterday</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">2,847</div>
+                    <div class="stat-label">Active stores</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">31%</div>
+                    <div class="stat-label">Avg cart recovery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="pain-points">
+        <div class="container">
+            <h2>You didn't start an online store to become a 24/7 support robot</h2>
+            <p class="pain-subtitle">The more you sell, the more chaos you face:</p>
+            
+            <div class="pain-list">
+                <div class="pain-item">
+                    <div class="pain-icon">❌</div>
+                    <div class="pain-text">Customers ghost their carts (73% abandon, you recover &lt;5%)</div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon">❌</div>
+                    <div class="pain-text">Support tickets pile up ("Where's my order?" x 1000)</div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon">❌</div>
+                    <div class="pain-text">Late-night shoppers leave (no one's there to help them buy)</div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon">❌</div>
+                    <div class="pain-text">Generic product recommendations (or worse, none at all)</div>
+                </div>
+                <div class="pain-item">
+                    <div class="pain-icon">❌</div>
+                    <div class="pain-text">Every question delays a sale (response time kills conversion)</div>
+                </div>
+            </div>
+            
+            <p class="pain-cta">You need a sales team that never sleeps—not another support tool</p>
+        </div>
+    </section>
+
+    <!-- Early Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-quote">"Holy shit, it actually works."</p>
+                    <p class="testimonial-author">Sarah, ecommerce founder</p>
+                    <p class="testimonial-detail">Made $2,300 extra last week</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-quote">"I watched someone buy $340 of stuff at 3 AM. While I was sleeping."</p>
+                    <p class="testimonial-author">Tom</p>
+                    <p class="testimonial-detail">DTC Founder</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-quote">"$20/month. I spend more on coffee. This one actually makes money."</p>
+                    <p class="testimonial-author">Lisa</p>
+                    <p class="testimonial-detail">Shopify Store Owner - AOV increased 41%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Your AI Sales Team (5 Specialists)</h2>
+            
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="feature-visual">
+                    <div class="feature-number">1</div>
+                    <div style="font-size: 18px; line-height: 1.6;">
+                        <p><strong>Customer:</strong> "Is this good for beginners?"</p>
+                        <p style="margin-top: 15px;"><strong>AI:</strong> "Perfect for beginners! 89% start with this model. Want me to add our starter kit? (Customers buy them together 73% of the time)"</p>
+                        <p style="margin-top: 15px; font-size: 20px; font-weight: 700;">Cart: $89 → $147</p>
+                    </div>
+                </div>
+                <div class="feature-content">
+                    <h3>24/7 Sales Associate</h3>
+                    <p class="feature-tagline">Turns "Do you have this in blue?" into $127 orders at 2 AM</p>
+                    <p class="feature-description">Your AI agent chats with shoppers, answers questions, and upsells intelligently—turning browsers into buyers even when your team is offline.</p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="feature-visual orange">
+                    <div class="feature-number">2</div>
+                    <div style="font-size: 16px; line-height: 1.8;">
+                        <p>⏱️ <strong>10 min:</strong> Gentle reminder email</p>
+                        <p>⏱️ <strong>3 hours:</strong> Personalized SMS</p>
+                        <p>⏱️ <strong>24 hours:</strong> 10% discount trigger</p>
+                        <p style="margin-top: 20px; font-size: 22px; font-weight: 700;">✅ 31% recovery rate</p>
+                    </div>
+                </div>
+                <div class="feature-content">
+                    <h3>Cart Abandonment Hunter</h3>
+                    <p class="feature-tagline">Chases down the 73% who ghosted their carts—and brings them back</p>
+                    <p class="feature-description">From cart abandonment to purchase completion, your AI agent sends perfectly-timed, personalized recovery messages—automatically converting lost sales into revenue.</p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="feature-visual green">
+                    <div class="feature-number">3</div>
+                    <div style="font-size: 17px; line-height: 1.7;">
+                        <p><strong>AI Quiz:</strong></p>
+                        <p>❓ "What's your budget?"</p>
+                        <p>❓ "What's your style?"</p>
+                        <p>❓ "Indoor or outdoor use?"</p>
+                        <p style="margin-top: 20px;">✨ <strong>Perfect! Here are 3 options...</strong></p>
+                        <p style="margin-top: 15px; font-size: 20px; font-weight: 700;">67% higher conversion</p>
+                    </div>
+                </div>
+                <div class="feature-content">
+                    <h3>Product Matchmaker</h3>
+                    <p class="feature-tagline">Finds the perfect product for every customer (even when they don't know what they want)</p>
+                    <p class="feature-description">Your AI agent asks smart questions, understands customer needs, and guides them to their perfect product—increasing conversion rates and average order values.</p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-card">
+                <div class="feature-visual blue">
+                    <div class="feature-number">4</div>
+                    <div style="font-size: 16px; line-height: 1.8;">
+                        <p>📦 "Where's my order?" → <strong>Tracking sent in 8s</strong></p>
+                        <p style="margin-top: 12px;">↩️ "How do I return?" → <strong>Label generated</strong></p>
+                        <p style="margin-top: 12px;">🔄 "Can I exchange sizes?" → <strong>New item shipped</strong></p>
+                        <p style="margin-top: 20px; font-size: 22px; font-weight: 700;">Support tickets ↓ 73%</p>
+                    </div>
+                </div>
+                <div class="feature-content">
+                    <h3>Post-Purchase Concierge</h3>
+                    <p class="feature-tagline">Answers "Where's my order?" so you don't have to (847 times this week)</p>
+                    <p class="feature-description">From order tracking to returns, your AI agent handles post-purchase support instantly—freeing your team to focus on growth, not repetitive questions.</p>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="feature-card">
+                <div class="feature-visual purple">
+                    <div class="feature-number">5</div>
+                    <div style="font-size: 17px; line-height: 1.7;">
+                        <p><strong>Before:</strong> Running shoes added ($89)</p>
+                        <p style="margin-top: 15px;"><strong>AI suggests:</strong> "These pair perfectly with moisture-wicking socks (customers buy them together 73% of the time)"</p>
+                        <p style="margin-top: 20px; font-size: 24px; font-weight: 700;">Cart: $89 → $147</p>
+                        <p style="font-size: 18px;">AOV increase: +65%</p>
+                    </div>
+                </div>
+                <div class="feature-content">
+                    <h3>Upsell Architect</h3>
+                    <p class="feature-tagline">Turns $89 orders into $147 orders (without being pushy)</p>
+                    <p class="feature-description">Your AI agent analyzes purchase patterns and suggests relevant add-ons at the perfect moment—boosting average order value without annoying customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">From setup to first sale: Under 10 minutes</h2>
+            
+            <div class="timeline">
+                <div class="timeline-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Connect your store</div>
+                    <div class="step-description">Shopify, WooCommerce, BigCommerce, Magento - one-click integration</div>
+                    <div class="step-time">⏱️ 2 minutes</div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Upload product catalog/customer support queries data</div>
+                    <div class="step-description">Drag & drop your CSV or sync automatically - AI learns your products/customer support pain points</div>
+                    <div class="step-time">⏱️ 2 minutes</div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Set your goals</div>
+                    <div class="step-description">"Increase AOV by 20%" or "Recover 30% of abandoned carts" - AI configures itself</div>
+                    <div class="step-time">⏱️ 1 minute</div>
+                </div>
+                
+                <div class="timeline-step">
+                    <div class="step-number">✓</div>
+                    <div class="step-title">Your AI is live</div>
+                    <div class="step-description">💬 Making sales... 🛒 Recovering carts... 💰 Generating revenue...</div>
+                    <div class="step-time">Most stores see their first AI-powered sale within 10 minutes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">Why stores are ditching support staff for AI</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th class="table-highlight">AgentByte AI</th>
+                        <th>Human Support</th>
+                        <th>Basic Chatbot</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cost per month</td>
+                        <td class="table-highlight"><strong>$20</strong></td>
+                        <td>$3,500+</td>
+                        <td>$99-209</td>
+                    </tr>
+                    <tr>
+                        <td>Works 24/7/365</td>
+                        <td class="table-highlight"><span class="check">✓</span></td>
+                        <td><span class="cross">✗</span> (shifts/breaks)</td>
+                        <td><span class="check">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Understands context</td>
+                        <td class="table-highlight"><span class="check">✓</span> (learns products)</td>
+                        <td><span class="check">✓</span></td>
+                        <td><span class="cross">✗</span> (scripted)</td>
+                    </tr>
+                    <tr>
+                        <td>Upsells intelligently</td>
+                        <td class="table-highlight"><span class="check">✓</span> (behavioral AI)</td>
+                        <td>Sometimes</td>
+                        <td><span class="cross">✗</span></td>
